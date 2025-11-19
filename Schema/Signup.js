@@ -33,7 +33,7 @@
 //     }
 //   ],
 
-//   // ✅ NEW FIELD
+//   //   NEW FIELD
 //   SOSAttachments: [
 //     {
 //       name: String,
@@ -105,7 +105,7 @@ const signupSchema = new mongoose.Schema({
     }
   ],
 
-  // ✅ Existing SOS fields
+  //   Existing SOS fields
   SOSAttachments: [
     {
       name: String,

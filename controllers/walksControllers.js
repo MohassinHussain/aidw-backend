@@ -55,7 +55,7 @@ const stopWalk = async (req, res) => {
     walk.actualDuration = actualDuration;
     walk.totalWalkTime = totalWalkTime;
 
-    // ✅ attach transaction info if provided
+    //   attach transaction info if provided
     if (transactionDetails) {
       walk.transaction = {
         ...walk.transaction,

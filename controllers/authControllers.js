@@ -21,8 +21,8 @@ const signup = async (req, res) => {
     //   idProof,
     //   idNumber,
     //   location,
-    //   isWalker,      // ✅ added
-    //   connections    // ✅ added
+    //   isWalker,      //   added
+    //   connections    //   added
     // } = req.body;
 
     const {
@@ -90,8 +90,8 @@ const signup = async (req, res) => {
     //   idProof,
     //   idNumber,
     //   location: location || locationData,
-    //   isWalker: !!isWalker,             // ✅ ensure boolean
-    //   connections: connections || []    // ✅ default [],
+    //   isWalker: !!isWalker,             //   ensure boolean
+    //   connections: connections || []    //   default [],
     // });
 
     const newSignup = new Signup({
@@ -127,8 +127,8 @@ const signup = async (req, res) => {
         email: newSignup.email,
         username: newSignup.username,
         fullAddress: newSignup.address.fullAddress,
-        isWalker: newSignup.isWalker,          // ✅ send role back
-        connections: newSignup.connections     // ✅ send connections back
+        isWalker: newSignup.isWalker,          //   send role back
+        connections: newSignup.connections     //   send connections back
       }
     });
   } catch (error) {
@@ -179,14 +179,14 @@ const login = async (req, res) => {
         username: user.username,
         email: user.email,
         phone: user.phone,
-        address: user.address,   // ✅ but does this contain `fullAddress`?
+        address: user.address,   //   but does this contain `fullAddress`?
         interests: user.interests,
         occupation: user.occupation,
         company: user.company,
         designation: user.designation,
         location: user.location,
-        isWalker: user.isWalker,            // ✅ include here
-        connections: user.connections,       // ✅ include here
+        isWalker: user.isWalker,            //   include here
+        connections: user.connections,       //   include here
         SOSAttachments: user.SOSAttachments,
         walkingPace: user.walkingPace,
         ageGroup: user.ageGroup,
@@ -213,7 +213,7 @@ const logout = (req, res) => {
 }
 
 
-// ✅ Check availability of username, email, or phone
+//   Check availability of username, email, or phone
 const checkAvailability = async (req, res) => {
   try {
     const { field, value } = req.query;

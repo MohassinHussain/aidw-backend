@@ -1,10 +1,14 @@
 const express = require("express");
 const router = express.Router();
-const ctrl = require("../controllers/userSupportController");
+const {
+    sendSupportMessage,
+    getSupportMessagesForUser,
+    updateResolution
+} = require("../controllers/userSupportController"); 
 
-router.post("/:email", ctrl.sendSupportMessage);
-router.get("/:email", ctrl.getSupportMessagesForUser);
+router.post("/:email", sendSupportMessage);
+router.get("/get/:email", getSupportMessagesForUser);
 
-router.put("/resolve/:id", ctrl.updateResolution);
+router.put("/resolve/:id", updateResolution);
 
 module.exports = router;

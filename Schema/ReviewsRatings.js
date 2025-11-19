@@ -28,7 +28,7 @@ const ReviewsRatingsSchema = new mongoose.Schema({
   review: { type: String, default: "Walk was good!!" },
   submittedBy: { type: String, required: true }, // email of reviewer
   username: { type: String, required: true },
-  isSubmitted: { type: Boolean, default: false }, // ✅ NEW FIELD
+  isSubmitted: { type: Boolean, default: false }, //   NEW FIELD
   dateSubmitted: { type: Date, default: Date.now },
 });
 

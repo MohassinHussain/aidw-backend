@@ -18,14 +18,14 @@ const sendConnectionRequest = async (req, res) => {
       return res.status(404).json({ message: "Sender or Receiver not found" });
     }
 
-    // ✅ Update sender
+    //   Update sender
     sender.connections.push({
       email: receiverEmail,
       connectionStatus: "Pending",
       youSent: true
     });
 
-    // ✅ Update receiver
+    //   Update receiver
     receiver.connections.push({
       email: senderEmail,
       connectionStatus: "Pending",
@@ -35,7 +35,7 @@ const sendConnectionRequest = async (req, res) => {
     await sender.save();
     await receiver.save();
 
-    // ✅ Add Chat record
+    //   Add Chat record
     const chat = new Chat({
       senderEmail,
       receiverEmail,
@@ -85,19 +85,19 @@ const updateUsersConnectionStatus = async (req, res) => {
       return res.status(400).json({ message: "Missing required fields" });
     }
 
-    // ✅ Update receiver’s connections
+    //   Update receiver’s connections
     await Signup.updateOne(
       { email: receiverEmail, "connections.email": senderEmail },
       { $set: { "connections.$.connectionStatus": status } }
     );
 
-    // ✅ Update sender’s connections
+    //   Update sender’s connections
     await Signup.updateOne(
       { email: senderEmail, "connections.email": receiverEmail },
       { $set: { "connections.$.connectionStatus": status } }
     );
 
-    // ✅ Update Chat collection too
+    //   Update Chat collection too
     await Chat.updateOne(
       { senderEmail, receiverEmail },
       { $set: { connectionStatus: status } }
@@ -164,7 +164,7 @@ const getUserByEamil = async (req, res) => {
 //     const { id } = req.params;
 //     let updateData = { ...req.body };
 
-//     // ✅ Ensure isWalker is boolean
+//     //   Ensure isWalker is boolean
 //     if (updateData.isWalker !== undefined) {
 //       updateData.isWalker =
 //         updateData.isWalker === true || updateData.isWalker === "true";
@@ -199,13 +199,13 @@ const updateUserById = async (req, res) => {
     const { id } = req.params;
     let updateData = { ...req.body };
 
-    // ✅ Ensure correct boolean handling for isWalker
+    //   Ensure correct boolean handling for isWalker
     if (updateData.isWalker !== undefined) {
       updateData.isWalker =
         updateData.isWalker === true || updateData.isWalker === "true";
     }
 
-    // ✅ Prevent MongoDB from replacing subdocuments incorrectly
+    //   Prevent MongoDB from replacing subdocuments incorrectly
     if (updateData.address && typeof updateData.address === "string") {
       try {
         updateData.address = JSON.parse(updateData.address);
@@ -301,7 +301,7 @@ const getUserChatHistoryOfUsers = async (req, res) => {
 const getAllUsers = async (req, res) => {
   try {
     const users = await Signup.find({}, "-password"); 
-    // ✅ fetch all users but exclude password field
+    //   fetch all users but exclude password field
 
     res.json(users);
   } catch (err) {
